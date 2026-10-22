@@ -10,7 +10,6 @@ namespace Mygento\Image\Model\Resolver;
 
 use Magento\Framework\Exception\LocalizedException;
 use Magento\Framework\GraphQl\Config\Element\Field;
-use Magento\Framework\GraphQl\Exception\GraphQlInputException;
 use Magento\Framework\GraphQl\Query\Resolver\ContextInterface;
 use Magento\Framework\GraphQl\Query\ResolverInterface;
 use Magento\Framework\GraphQl\Schema\Type\ResolveInfo;
@@ -47,12 +46,12 @@ class Common implements ResolverInterface
         ResolveInfo $info,
         ?array $value = null,
         ?array $args = null,
-    ): array {
+    ): ?array {
         $fields = $info->getFieldSelection(1);
 
         $filepath = $this->getFilePath($this->field, $value, '/');
         if ($filepath === null) {
-            throw new GraphQlInputException(__('File path should be specified'));
+            return null;
         }
 
         $result = $this->process([
