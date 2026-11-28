@@ -11,6 +11,12 @@ type ResponsiveRichImage {
     srcset: String!
     url: String!
     lqip: String
+    list: [ImageVariant!]!
+}
+
+type ImageVariant {
+    url: String!
+    width: Int!
 }
 
 type RichMediaGallery implements RichImageInterface
