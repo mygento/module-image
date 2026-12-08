@@ -50,7 +50,7 @@ class Common implements ResolverInterface
         $fields = $info->getFieldSelection(1);
 
         $filepath = $this->getFilePath($this->field, $value, '/');
-        if ($filepath === null) {
+        if ($filepath === null || $filepath === 'no_selection') {
             return null;
         }
 
